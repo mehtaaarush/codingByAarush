@@ -5,23 +5,22 @@
 `Array` · `Two Pointers` · `Simulation`
 
 ## Intuition
-The array contains the same number of positive and negative values, so we can place all positives in the even positions (0, 2, 4, …) and all negatives in the odd positions (1, 3, 5, …).  
-Because we iterate through the original array in order, the relative order of positives and of negatives is automatically preserved.  
-Starting the result with a positive number is satisfied by filling index 0 first.
+The array contains the same number of positives and negatives, and the result must start with a positive.  
+If we place every positive number on an even index (0, 2, 4, …) and every negative on an odd index (1, 3, 5, …), the signs automatically alternate.  
+Because we traverse the original array in order, the relative order of numbers with the same sign is preserved.
 
 ## Approach
-Create a new array `ans` of the same length as `nums`.  
-Maintain two indices: `positive` initialized to 0 and `negative` to 1.  
-Scan `nums` once.  
-* If the current element is positive, store it at `ans[positive]` and advance `positive` by 2.  
-* If it is negative, store it at `ans[negative]` and advance `negative` by 2.  
-
-Because the counts of positives and negatives are equal, the two indices will never collide, and every position in `ans` will be filled exactly once.  
-Finally return `ans`.
+Create a new array `ans` of the same length.  
+Maintain two indices: `positive = 0` for the next even slot and `negative = 1` for the next odd slot.  
+Iterate through `nums`:  
+- If the current element is positive, assign it to `ans[positive]` and increment `positive` by 2.  
+- If it is negative, assign it to `ans[negative]` and increment `negative` by 2.  
+After processing all elements, return `ans`.  
+This single pass guarantees the required alternating pattern and preserves order.
 
 ## Complexity
-- **Time:** O(n) – a single linear scan over the input array.  
-- **Space:** O(n) – an auxiliary array of the same size to hold the reordered elements.
+- **Time:** O(n) – one traversal of the input array.  
+- **Space:** O(n) – auxiliary array of the same size as the input.
 
 ## Solution (Java)
 
@@ -52,6 +51,6 @@ class Solution {
 
 ---
 
-**Runtime** 4 ms (beats 52.1%) · **Memory** 175 MB (beats 66.8%)
+**Runtime** 4 ms (beats 59.2%) · **Memory** 174.9 MB (beats 67.1%)
 
-<sub>Synced by AILeetHub on 2026-11-14.</sub>
+<sub>Synced by AILeetHub on 2026-11-28.</sub>

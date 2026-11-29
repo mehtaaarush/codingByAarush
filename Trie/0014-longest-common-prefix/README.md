@@ -6,20 +6,21 @@
 
 ## Intuition  
 The longest common prefix must be a prefix of the first string.  
-If any other string does not start with that prefix, the common part can only be shorter.  
-Thus we can iteratively shrink the candidate prefix until it matches the start of every string.
+If any other string lacks that prefix, the common part can only be shorter.  
+Thus we can iteratively shrink the candidate prefix until it fits all strings.
 
 ## Approach  
-1. Assume the whole first string is the current prefix.  
-2. For each subsequent string, repeatedly cut off the last character of the prefix until the string starts with it.  
-3. If the prefix becomes empty at any point, there is no common prefix and we return `""`.  
-4. After all strings are processed, the remaining prefix is the longest common prefix.
+1. Initialize `prefix` with the first string.  
+2. For each subsequent string `s`:  
+   * While `s` does not start with `prefix`, remove the last character from `prefix`.  
+   * If `prefix` becomes empty, return `""` immediately.  
+3. After all strings are processed, `prefix` holds the longest common prefix.
 
-The algorithm uses `startsWith` to test prefix matches and `substring` to trim the prefix one character at a time.
+The algorithm keeps shrinking the prefix only when necessary, ensuring it never grows beyond the true common prefix.
 
 ## Complexity  
-- **Time:** O(S) – each character of the prefix is examined and possibly removed at most once per string, where S is the total number of characters in all strings.  
-- **Space:** O(1) – only a few variables are used; the prefix string itself is part of the input array and no additional data structures are allocated.
+- **Time:** O(S) – each character of all strings is examined at most once while trimming.  
+- **Space:** O(1) – only a few variables are used; the result string is the returned prefix.
 
 ## Solution (Java)
 
@@ -47,6 +48,6 @@ class Solution {
 
 ---
 
-**Runtime** 0 ms (beats 100.0%) · **Memory** 42.4 MB (beats 98.7%)
+**Runtime** 0 ms (beats 100.0%) · **Memory** 42.8 MB (beats 64.1%)
 
-<sub>Synced by AILeetHub on 2026-11-07.</sub>
+<sub>Synced by AILeetHub on 2026-11-29.</sub>

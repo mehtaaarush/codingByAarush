@@ -5,18 +5,24 @@
 `Array` · `Two Pointers` · `Sorting`
 
 ## Intuition  
-The goal is to find a triple of numbers whose sum is as close as possible to a given target. Since the array size is small (≤ 500), a straightforward brute‑force search over all distinct index triples is feasible and guarantees the optimal answer.
+The goal is to find the triple of numbers whose sum is as close as possible to a given target.  
+Because the array size is small (≤ 500), a straightforward exhaustive search is feasible:  
+evaluate every possible combination of three distinct indices, compute its sum, and keep track of the one with the minimal absolute difference to the target.
 
 ## Approach  
-1. **Initialize** a variable `min` to `Integer.MAX_VALUE` to store the smallest absolute difference found so far, and `closestSum` to hold the corresponding sum.  
-2. **Triple nested loops** iterate over all combinations of indices `k < i < j`.  
-3. For each triple, compute `sum = nums[k] + nums[i] + nums[j]`.  
-4. If `|sum - target|` is smaller than `min`, update `min` and set `closestSum` to `sum`.  
-5. After exploring all triples, return `closestSum`.  
-This exhaustive search ensures that the returned sum is the unique closest sum to the target.
+1. **Initialize** a variable `minDiff` to `Integer.MAX_VALUE` and `closestSum` to 0.  
+2. **Triple nested loops**:  
+   - Outer loop `k` runs from 0 to `n-3`.  
+   - Middle loop `i` runs from `k+1` to `n-2`.  
+   - Inner loop `j` runs from `i+1` to `n-1`.  
+   For each `(k,i,j)` compute `sum = nums[k] + nums[i] + nums[j]`.  
+3. **Update**: If `|sum - target| < minDiff`, set `minDiff` to this new difference and store `sum` as `closestSum`.  
+4. After all iterations, return `closestSum`.
+
+This brute‑force method guarantees that every possible triplet is examined, ensuring the unique optimal sum is found.
 
 ## Complexity  
-- **Time:** O(n³) – three nested loops each run up to `n` times, leading to cubic time.  
+- **Time:** O(n³) – three nested loops each iterate over the array.  
 - **Space:** O(1) – only a few integer variables are used regardless of input size.
 
 ## Solution (Java)
@@ -46,6 +52,6 @@ class Solution {
 
 ---
 
-**Runtime** 689 ms (beats 5.0%) · **Memory** 44.5 MB (beats 95.8%)
+**Runtime** 688 ms (beats 5.0%) · **Memory** 44.6 MB (beats 94.1%)
 
 <sub>Synced by AILeetHub on 2026-11-30.</sub>

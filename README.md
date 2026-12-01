@@ -3,9 +3,9 @@ LeetCode solutions, synced automatically by AILeetHub.
 
 <!-- AILEETHUB:START -->
 
-**161 problems solved**
+**162 problems solved**
 
-![Easy](https://img.shields.io/badge/Difficulty-Easy-00b8a3?style=flat-square) 129  ![Medium](https://img.shields.io/badge/Difficulty-Medium-ffc01e?style=flat-square) 31  ![Hard](https://img.shields.io/badge/Difficulty-Hard-ff375f?style=flat-square) 1
+![Easy](https://img.shields.io/badge/Difficulty-Easy-00b8a3?style=flat-square) 130  ![Medium](https://img.shields.io/badge/Difficulty-Medium-ffc01e?style=flat-square) 31  ![Hard](https://img.shields.io/badge/Difficulty-Hard-ff375f?style=flat-square) 1
 
 | # | Problem | Difficulty | Topic | Language |
 | --- | --- | --- | --- | --- |
@@ -65,6 +65,7 @@ LeetCode solutions, synced automatically by AILeetHub.
 | 234 | [Palindrome Linked List](Two%20Pointers/0234-palindrome-linked-list/) | Easy | Two Pointers | c |
 | 237 | [Delete Node in a Linked List](Linked%20List/0237-delete-node-in-a-linked-list/) | Medium | Linked List | c |
 | 242 | [Valid Anagram](Sorting/0242-valid-anagram/) | Easy | Sorting | Java |
+| 263 | [Ugly Number](Math/0263-ugly-number/) | Easy | Math | Java |
 | 268 | [Missing Number](Binary%20Search/0268-missing-number/) | Easy | Binary Search | Java |
 | 283 | [Move Zeroes](Two%20Pointers/0283-move-zeroes/) | Easy | Two Pointers | Java |
 | 290 | [Word Pattern](Hash%20Table/0290-word-pattern/) | Easy | Hash Table | Java |

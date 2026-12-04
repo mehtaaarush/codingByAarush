@@ -5,19 +5,19 @@
 `Array` · `Two Pointers` · `Sorting` · `Quicksort` · `Bubble Sort`
 
 ## Intuition  
-The array contains only three distinct values (0, 1, 2).  
-If we know how many of each value appear, we can rebuild the array in the correct order without any comparisons or swaps.
+The array contains only three distinct values (0, 1, 2).  
+Because the relative order of equal elements is irrelevant, we can treat the problem as a counting sort: first determine how many of each value appear, then overwrite the array with the correct number of 0s, followed by 1s, and finally 2s. This guarantees the desired ordering without any comparisons between elements.
 
 ## Approach  
-1. **Count phase** – Iterate once through `nums`, incrementing three counters (`count0`, `count1`, `count2`) for each value encountered.  
-2. **Overwrite phase** – Write back the values in order: first `count0` zeros, then `count1` ones, and finally `count2` twos.  
-   - The first loop fills indices `0 … count0‑1` with `0`.  
-   - The second loop fills indices `count0 … count0+count1‑1` with `1`.  
-   - The third loop fills the remaining indices with `2`.  
-This two‑pass strategy keeps the algorithm simple and guarantees in‑place sorting.
+1. **Counting phase** – Iterate once over `nums`, incrementing three counters (`count0`, `count1`, `count2`) whenever a 0, 1, or 2 is encountered.  
+2. **Reconstruction phase** – Overwrite the array in three contiguous blocks:  
+   * Write `count0` zeros starting at index 0.  
+   * Write `count1` ones starting immediately after the zeros.  
+   * Write `count2` twos for the remainder of the array.  
+The two passes together produce a fully sorted array in place.
 
 ## Complexity  
-- **Time:** O(n) – each element is examined twice (once for counting, once for overwriting).  
+- **Time:** O(n) – one full scan to count and a second scan to rewrite, each linear in the array length.  
 - **Space:** O(1) – only three integer counters are used, independent of input size.
 
 ## Solution (Java)
@@ -53,6 +53,6 @@ class Solution {
 
 ---
 
-**Runtime** 0 ms (beats 100.0%) · **Memory** 43.1 MB (beats 83.7%)
+**Runtime** 0 ms (beats 100.0%) · **Memory** 42.7 MB (beats 94.3%)
 
-<sub>Synced by AILeetHub on 2026-11-03.</sub>
+<sub>Synced by AILeetHub on 2026-12-04.</sub>

@@ -3,9 +3,9 @@ LeetCode solutions, synced automatically by AILeetHub.
 
 <!-- AILEETHUB:START -->
 
-**162 problems solved**
+**163 problems solved**
 
-![Easy](https://img.shields.io/badge/Difficulty-Easy-00b8a3?style=flat-square) 130  ![Medium](https://img.shields.io/badge/Difficulty-Medium-ffc01e?style=flat-square) 31  ![Hard](https://img.shields.io/badge/Difficulty-Hard-ff375f?style=flat-square) 1
+![Easy](https://img.shields.io/badge/Difficulty-Easy-00b8a3?style=flat-square) 131  ![Medium](https://img.shields.io/badge/Difficulty-Medium-ffc01e?style=flat-square) 31  ![Hard](https://img.shields.io/badge/Difficulty-Hard-ff375f?style=flat-square) 1
 
 | # | Problem | Difficulty | Topic | Language |
 | --- | --- | --- | --- | --- |
@@ -171,5 +171,6 @@ LeetCode solutions, synced automatically by AILeetHub.
 | 3005 | [Count Elements With Maximum Frequency](Counting/3005-count-elements-with-maximum-frequency/) | Easy | Counting | Java |
 | 3360 | [Stone Removal Game](Math/3360-stone-removal-game/) | Easy | Math | Java |
 | 3731 | [Find Missing Elements](Sorting/3731-find-missing-elements/) | Easy | Sorting | Java |
+| 3884 | [First Matching Character From Both Ends](Two%20Pointers/3884-first-matching-character-from-both-ends/) | Easy | Two Pointers | Java |
 
 <!-- AILEETHUB:END -->
